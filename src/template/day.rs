@@ -21,28 +21,10 @@ const SERVER_UTC_OFFSET: i32 = -5;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Day(u8);
 
-/// The last day of advent for the configured `AOC_YEAR`.
+/// The last day of advent.
 ///
-/// Since 2025, advent of code has 12 days. Before that, it had 25.
-/// Defaults to 12 if `AOC_YEAR` is not set at compile time.
-pub const LAST_DAY: u8 = match option_env!("AOC_YEAR") {
-    Some(year) if parse_year(year) < 2025 => 25,
-    _ => 12,
-};
-
-/// Parses a year in a const context. Non-digit characters are ignored.
-const fn parse_year(s: &str) -> u16 {
-    let bytes = s.as_bytes();
-    let mut year: u16 = 0;
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i].is_ascii_digit() {
-            year = year * 10 + (bytes[i] - b'0') as u16;
-        }
-        i += 1;
-    }
-    year
-}
+/// Since 2025, advent of code has 12 days.
+pub const LAST_DAY: u8 = 12;
 
 impl Day {
     /// Creates a [`Day`] from the provided value if it's in the valid range,
@@ -67,7 +49,6 @@ impl Day {
 #[cfg(feature = "today")]
 impl Day {
     /// Returns the current day if it's between the 1st and the 12th of december, `None` otherwise.
-    /// Accepts days up to the 25th if the Year is before 2025.
     pub fn today() -> Option<Self> {
         let offset = FixedOffset::east_opt(SERVER_UTC_OFFSET * 3600)?;
         let today = Utc::now().with_timezone(&offset);
@@ -122,12 +103,12 @@ impl Display for DayFromStrError {
 
 /* -------------------------------------------------------------------------- */
 
-/// An iterator that yields every day of advent from the 1st to the 12th (or 25th before 2025).
+/// An iterator that yields every day of advent from the 1st to the 12th.
 pub fn all_days() -> AllDays {
     AllDays::new()
 }
 
-/// An iterator that yields every day of advent from the 1st to the 12th (or 25th before 2025).
+/// An iterator that yields every day of advent from the 1st to the 12th.
 pub struct AllDays {
     current: u8,
 }
@@ -161,9 +142,8 @@ impl Iterator for AllDays {
 macro_rules! day {
     ($day:expr) => {
         const {
-            $crate::template::Day::new($day).expect(
-                "invalid day number, expecting a value between 1 and 12 (or 25 before 2025)",
-            )
+            $crate::template::Day::new($day)
+                .expect("invalid day number, expecting a value between 1 and 12")
         }
     };
 }
@@ -172,7 +152,7 @@ macro_rules! day {
 
 #[cfg(all(test, feature = "test_lib"))]
 mod tests {
-    use super::{Day, LAST_DAY, all_days, parse_year};
+    use super::{Day, LAST_DAY, all_days};
 
     #[test]
     fn all_days_iterator() {
@@ -190,21 +170,6 @@ mod tests {
         assert_eq!(iter.next(), Some(Day(10)));
         assert_eq!(iter.next(), Some(Day(11)));
         assert_eq!(iter.next(), Some(Day(12)));
-        if LAST_DAY > 12 {
-            assert_eq!(iter.next(), Some(Day(13)));
-            assert_eq!(iter.next(), Some(Day(14)));
-            assert_eq!(iter.next(), Some(Day(15)));
-            assert_eq!(iter.next(), Some(Day(16)));
-            assert_eq!(iter.next(), Some(Day(17)));
-            assert_eq!(iter.next(), Some(Day(18)));
-            assert_eq!(iter.next(), Some(Day(19)));
-            assert_eq!(iter.next(), Some(Day(20)));
-            assert_eq!(iter.next(), Some(Day(21)));
-            assert_eq!(iter.next(), Some(Day(22)));
-            assert_eq!(iter.next(), Some(Day(23)));
-            assert_eq!(iter.next(), Some(Day(24)));
-            assert_eq!(iter.next(), Some(Day(25)));
-        }
         assert_eq!(iter.next(), None);
     }
 
@@ -213,12 +178,6 @@ mod tests {
         assert!(Day(1).has_part_two());
         assert!(Day(LAST_DAY - 1).has_part_two());
         assert!(!Day(LAST_DAY).has_part_two());
-    }
-
-    #[test]
-    fn parse_year_const() {
-        assert_eq!(parse_year("2024"), 2024);
-        assert_eq!(parse_year("2025"), 2025);
     }
 }
 

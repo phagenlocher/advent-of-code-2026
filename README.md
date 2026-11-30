@@ -1,6 +1,6 @@
 <img src="./.assets/christmas_ferris.png" width="164">
 
-# 🎄 Advent of Code {year}
+# 🎄 Advent of Code 2026
 
 Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.rust-lang.org/).
 
@@ -19,7 +19,7 @@ This template supports all major OS (macOS, Linux, Windows).
 1.  Open [the template repository](https://github.com/fspoettel/advent-of-code-rust) on Github.
 2.  Click [Use this template](https://github.com/fspoettel/advent-of-code-rust/generate) and create your repository.
 3.  Clone your repository to your computer.
-4.  If you are solving a previous year's advent of code, change the `AOC_YEAR` variable in `.cargo/config.toml` to reflect the year you are solving.
+4.  This repository is configured for the 2026 advent of code. If you are solving a different year, change the `AOC_YEAR` variable in `.cargo/config.toml` to reflect the year you are solving.
 
 ### 💻 Setup rust
 
@@ -162,7 +162,7 @@ cargo read <day>
 
 # output:
 # Loaded session cookie from "/Users/<snip>/.adventofcode.session".
-# Fetching puzzle for day 1, 2022...
+# Fetching puzzle for day 1, 2026...
 # ...the input...
 ```
 
@@ -197,7 +197,7 @@ cargo today
 # 🎄 Successfully wrote puzzle to "data/puzzles/01.md".
 #
 # Loaded session cookie from "/Users/<snip>/.adventofcode.session".
-# Fetching puzzle for day 1, 2022...
+# Fetching puzzle for day 1, 2026...
 # ...the input...
 ```
 
