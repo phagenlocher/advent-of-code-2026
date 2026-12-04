@@ -58,7 +58,11 @@ pub fn part_one(input: &str) -> Option<u64> {
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    None
+    let mut barcode = String::new();
+    for line in input.lines() {
+        barcode.extend(line.chars());
+    }
+    Some(solve_barcode(&barcode) as u64)
 }
 
 #[cfg(test)]
